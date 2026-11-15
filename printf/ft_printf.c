@@ -65,7 +65,7 @@ int	ft_printf(const char *str, ...)
 	{
 		ret = 0;
 		if (str[i] == '%' && str[i + 1])
-			ret = ft_conversion(str[++1], &args);
+			ret = ft_conversion(str[++i], &args);
 		else if (str[i] != '%')
 			ret = ft_putchar(str[i]);
 		if (ret < 0)
