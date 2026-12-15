@@ -6,7 +6,7 @@
 /*   By: spoernba <spoernba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 09:09:06 by spoernba          #+#    #+#             */
-/*   Updated: 2026/12/15 09:09:08 by spoernba         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:44:50 by spoernba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,41 +18,70 @@
 // read, malloc, free
 // include \n except EOF
 
+char	ft_add_char(char *line, char c)
+{
+	
+}
+
+char	*ft_find_char(char *buffer, char c)
+{
+	size_t		i;
+
+	i = 0;
+	while (buffer[i])
+	{
+		if (buffer[i] == c)
+			return (1);
+		if error
+			return (-1);
+	}
+	return (0);
+}
+
 char	*ft_read_input(int fd, char *buffer)
 {
 	size_t	bytesread;
-	size_t	i;
-	size_t	j;
-	char	*chunk;
+	int		i;
 
 	buffer = malloc(BUFFER_SIZE);
 	if (buffer == NULL)
 		return (NULL);
 	bytesread = read(fd, buffer, BUFFER_SIZE);
-	if (bytesread == 0)
-		return (NULL);
-	i = 0;
-	while (buffer[i + 1] != '\n')
-		i++;
-	j = 0;
-	while (j <= i)
+	while (!ft_find_char(buffer))
 	{
-		chunk[j] = buffer[j];
-		j++;
+		while (bytesread >= 0)
+		{
+			if (bytesread == 0)
+				return (NULL);
+		}
 	}
-	if (buffer[i + 1] == '\n')
-		chunk[j + 1] = '\n';
 	return (buffer);
 }
 
 char	*get_next_line(int fd)
 {
-	static char	*buffer;
-	char		*line;
+	char	*line;
+	int		check;
+	char	c;
 
 	// stdin = 0, stdout = 1, stderr = 2
 	if (fd < 0 || fd > 2 || BUFFER_SIZE <= 0)
 		return (NULL);
-	line = ft_read_input(fd, buffer);
+	line = NULL;
+	check = ft_find_char(buffer, &c);
+	while (found == 1)
+	{
+		line = ft_add_char(line, c);
+		if (line == NULL)
+			return (NULL);
+		if (c == '\n')
+			return (line);
+		check = ft_find_char(buffer, &c);
+	}
+	if (check == -1)
+	{
+		free(line);
+		return (NULL);
+	}
 	return (line);
 }
