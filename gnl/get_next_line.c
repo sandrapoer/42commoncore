@@ -6,7 +6,7 @@
 /*   By: spoernba <spoernba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 09:09:06 by spoernba          #+#    #+#             */
-/*   Updated: 2026/12/15 19:58:32 by spoernba         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:23:21 by spoernba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ char	ft_add_char(char *line, char c)
 	return (result);
 }
 
-char	*ft_check_char(char *buffer, char c)
+char	*ft_read_char(char *buffer, char c)
 {
 	size_t		i;
 
@@ -58,24 +58,29 @@ char	*ft_check_char(char *buffer, char c)
 	return (0);
 }
 
-char	*ft_reader(int fd, char *buffer)
+int	ft_read_char(int fd, char *c)
 {
-	size_t	bytesread;
-	int		i;
+	static char	*buffer;
+	static int	bytes_read;
+	static int	pos; //static variables are set to 0 by default
 
-	buffer = malloc(BUFFER_SIZE);
-	if (buffer == NULL)
-		return (NULL);
-	bytesread = read(fd, buffer, BUFFER_SIZE);
-	while (!ft_check_char(buffer))
+	if (pos >= bytes_read)
 	{
-		while (bytesread >= 0)
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		if (bytes_read == -1)
 		{
-			if (bytesread == 0)
-				return (NULL);
+			free(buffer);
+			return (-1);
+		}
+		if (bytes_read == 0)
+		{
+			free(buffer);
+			return (0);
 		}
 	}
-	return (buffer);
+	c[pos] = buffer[pos];
+	pos++;
+	return (1);
 }
 
 char	*get_next_line(int fd)
@@ -88,7 +93,7 @@ char	*get_next_line(int fd)
 	if (fd < 0 || fd > 2 || BUFFER_SIZE <= 0)
 		return (NULL);
 	line = NULL;
-	check = ft_check_char(buffer, &c);
+	check = ft_read_char(buffer, &c);
 	while (found == 1)
 	{
 		line = ft_add_char(line, c);
@@ -96,7 +101,7 @@ char	*get_next_line(int fd)
 			return (NULL);
 		if (c == '\n')
 			return (line);
-		check = ft_check_char(buffer, &c);
+		check = ft_read_char(buffer, &c);
 	}
 	if (check == -1)
 	{
