@@ -6,7 +6,7 @@
 /*   By: spoernba <spoernba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 09:09:35 by spoernba          #+#    #+#             */
-/*   Updated: 2026/12/15 09:09:59 by spoernba         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:56:12 by spoernba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # endif
 
 char	*get_next_line(int fd);
+size_t	ft_strlen(const char *s);
 
 
 #endif

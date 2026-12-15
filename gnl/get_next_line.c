@@ -6,7 +6,7 @@
 /*   By: spoernba <spoernba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 09:09:06 by spoernba          #+#    #+#             */
-/*   Updated: 2026/12/15 16:44:50 by spoernba         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:58:32 by spoernba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,30 @@
 
 char	ft_add_char(char *line, char c)
 {
-	
+	char	*result;
+	int		i;
+	char	*line_len;
+
+	line_len = ft_strlen(line);
+	result = malloc(sizeof(char) * (line_len + 2));
+	if (result == NULL)
+	{
+		free(line);
+		return (NULL);
+	}
+	i = 0;
+	while (i < line_len)
+	{
+		result[i] = line[i];
+		i++;
+	}
+	result[i] = c;
+	result[i + 1] = '\0';
+	free(line);
+	return (result);
 }
 
-char	*ft_find_char(char *buffer, char c)
+char	*ft_check_char(char *buffer, char c)
 {
 	size_t		i;
 
@@ -38,7 +58,7 @@ char	*ft_find_char(char *buffer, char c)
 	return (0);
 }
 
-char	*ft_read_input(int fd, char *buffer)
+char	*ft_reader(int fd, char *buffer)
 {
 	size_t	bytesread;
 	int		i;
@@ -47,7 +67,7 @@ char	*ft_read_input(int fd, char *buffer)
 	if (buffer == NULL)
 		return (NULL);
 	bytesread = read(fd, buffer, BUFFER_SIZE);
-	while (!ft_find_char(buffer))
+	while (!ft_check_char(buffer))
 	{
 		while (bytesread >= 0)
 		{
@@ -68,7 +88,7 @@ char	*get_next_line(int fd)
 	if (fd < 0 || fd > 2 || BUFFER_SIZE <= 0)
 		return (NULL);
 	line = NULL;
-	check = ft_find_char(buffer, &c);
+	check = ft_check_char(buffer, &c);
 	while (found == 1)
 	{
 		line = ft_add_char(line, c);
@@ -76,7 +96,7 @@ char	*get_next_line(int fd)
 			return (NULL);
 		if (c == '\n')
 			return (line);
-		check = ft_find_char(buffer, &c);
+		check = ft_check_char(buffer, &c);
 	}
 	if (check == -1)
 	{
