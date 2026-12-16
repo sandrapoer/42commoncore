@@ -6,11 +6,11 @@
 /*   By: spoernba <spoernba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 09:09:06 by spoernba          #+#    #+#             */
-/*   Updated: 2026/12/15 20:23:21 by spoernba         ###   ########.fr       */
+/*   Updated: 2026/12/16 11:46:33 by spoernba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_Line.h"
+#include "get_next_line.h"
 // segfault for every funciton
 // check return values (write protection)
 // free heaps
@@ -22,7 +22,7 @@ char	ft_add_char(char *line, char c)
 {
 	char	*result;
 	int		i;
-	char	*line_len;
+	size_t	line_len;
 
 	line_len = ft_strlen(line);
 	result = malloc(sizeof(char) * (line_len + 2));
@@ -43,7 +43,7 @@ char	ft_add_char(char *line, char c)
 	return (result);
 }
 
-char	*ft_read_char(char *buffer, char c)
+int	ft_read_char(char *buffer, char c)
 {
 	size_t		i;
 

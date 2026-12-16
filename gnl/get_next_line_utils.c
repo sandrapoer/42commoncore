@@ -6,11 +6,11 @@
 /*   By: spoernba <spoernba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 09:09:16 by spoernba          #+#    #+#             */
-/*   Updated: 2026/12/15 16:46:03 by spoernba         ###   ########.fr       */
+/*   Updated: 2026/12/16 11:45:45 by spoernba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_Line.h"
+#include "get_next_line.h"
 
 char	*ft_strchr(const char *line, int c)
 {
@@ -20,7 +20,7 @@ char	*ft_strchr(const char *line, int c)
 	while (line[i] != '\0')
 	{
 		if (line[i] == (char)c)
-			return ((char *)&s[i]);
+			return ((char *)&line[i]);
 		i++;
 	}
 	if ((char)c == '\0')
