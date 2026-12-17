@@ -6,7 +6,7 @@
 /*   By: spoernba <spoernba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 09:26:31 by spoernba          #+#    #+#             */
-/*   Updated: 2026/12/17 12:47:15 by spoernba         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:45:33 by spoernba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <fcntl.h>
 #include <stdio.h>
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
 	int		fd;
 	char	*line;
@@ -29,7 +29,7 @@ int main(int argc, char **argv)
 		free(line);
 		line = get_next_line(fd);
 	}
-	if (fd > 0)
+	if (fd != 0)
 		close(fd);
 	return (0);
 }
