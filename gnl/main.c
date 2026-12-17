@@ -6,11 +6,11 @@
 /*   By: spoernba <spoernba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 09:26:31 by spoernba          #+#    #+#             */
-/*   Updated: 2026/12/15 17:02:17 by spoernba         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:47:15 by spoernba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_Line.h"
+#include "get_next_line.h"
 #include <fcntl.h>
 #include <stdio.h>
 
