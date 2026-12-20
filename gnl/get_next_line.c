@@ -6,7 +6,7 @@
 /*   By: spoernba <spoernba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 09:09:06 by spoernba          #+#    #+#             */
-/*   Updated: 2026/12/20 14:03:14 by spoernba         ###   ########.fr       */
+/*   Updated: 2026/12/20 14:21:22 by spoernba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static char	*ft_add_char(char *buffer, char c)
 	return (result);
 }
 
-static int	ft_check_bytesread(int bytes_read, char **buffer, int pos)
+static int	ft_check_bytesread(int bytes_read, char **buffer)
 {
 	free(*buffer);
 	*buffer = NULL;
@@ -66,7 +66,7 @@ static int	ft_read_char(int fd, char *c)
 		pos = 0;
 		if (bytes_read <= 0)
 		{
-			byte_check = ft_check_bytesread(bytes_read, &buffer, pos);
+			byte_check = ft_check_bytesread(bytes_read, &buffer);
 			return (byte_check);
 		}
 	}
@@ -84,7 +84,6 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	line = NULL;
-	c = '\n';
 	check = ft_read_char(fd, &c);
 	while (check == 1)
 	{
