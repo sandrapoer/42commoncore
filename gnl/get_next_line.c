@@ -6,35 +6,35 @@
 /*   By: spoernba <spoernba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 09:09:06 by spoernba          #+#    #+#             */
-/*   Updated: 2026/12/20 14:21:22 by spoernba         ###   ########.fr       */
+/*   Updated: 2026/12/20 15:26:50 by spoernba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char	*ft_add_char(char *buffer, char c)
+static char	*ft_add_char(char *line, char c)
 {
 	char	*result;
 	size_t	i;
 	size_t	len;
 
-	len = ft_strlen(buffer);
+	len = ft_strlen(line);
 	result = malloc(sizeof(char) * (len + 2));
 	if (result == NULL)
 	{
-		free(buffer);
+		free(line);
 		free(result);
 		return (NULL);
 	}
 	i = 0;
 	while (i < len)
 	{
-		result[i] = buffer[i];
+		result[i] = line[i];
 		i++;
 	}
 	result[i] = c;
 	result[i + 1] = '\0';
-	free(buffer);
+	free(line);
 	return (result);
 }
 
