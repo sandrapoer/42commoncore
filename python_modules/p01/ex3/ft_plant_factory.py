@@ -16,24 +16,17 @@ class Plant():
         self.age_v += day
 
     def show(self) -> None:
-        print("=== Garden Plant Growth ===")
-        print(f"{self.name}: {self.height:.1f}cm, {self.age_v} days old")
-        for i in range(7):
-            i += 1
-            daily = self.grow()
-            self.age()
-            print(f"=== Day {i} ===")
-            print(f"{self.name}: {self.height:.1f}cm, {self.age_v} days old")
-        print(f"Growth this week: {(daily * 7):.1f}cm")
+        print(f"Created: {self.name}: {self.height:.1f}cm,"
+              f" {self.age_v} days old")
 
 
 def main() -> None:
-    rose = Plant("Rose", 25, 30, 0.8)
-    sunflower = Plant("Sunflower", 80, 45, 1.2)
-    cactus = Plant("Cactus", 15, 120, 0.1)
-    rose.show()
-    sunflower.show()
-    cactus.show()
+    print("=== Plant Factory Output ===")
+    Plant("Rose", 25, 30, 0.8).show()
+    Plant("Oak", 200, 365, 2.5).show()
+    Plant("Cactus", 5, 90, 0.1).show()
+    Plant("Sunflower", 80, 45, 1.2).show()
+    Plant("Fern", 15, 120, 0.5).show()
 
 
 if __name__ == "__main__":
