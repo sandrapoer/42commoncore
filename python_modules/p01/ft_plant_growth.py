@@ -6,23 +6,24 @@ class Plant():
         self.height = height
         self.age = age
 
-    print("=== Garden Plant Growth ===")
-
     def grow(self) -> None:
-        print(f"{self.name}: {self.height}cm, {self.age} days old")
+        self.height += 0.8
+
+
+    def aged(self) -> None:
+        self.age += 1
+
+
+    def show(self) -> None:
+        print("=== Garden Plant Growth ===")
+        print(f"{self.name}: {self.height:.1f}cm, {self.age} days old")
         for i in range(7):
             i += 1
-            self.height += 0.8
-            self.age += 1
+            self.grow()
+            self.aged()
             print(f"=== Day {i} ===")
-            print(f"{self.name}: {self.height}cm, {self.age} days old")
-        print(f"Growth this week: {0.8 * 7}")
-
-   # def aging(self) -> None:
-
-
-    # def show(self) -> None:
-    #     print(f"{self.name}: {self.height}cm, {self.age} days old")
+            print(f"{self.name}: {self.height:.1f}cm, {self.age} days old")
+        print(f"Growth this week: {(0.8 * 7):.1f}cm")
 
 
 rose = Plant("Rose", 25, 30)
@@ -31,6 +32,6 @@ cactus = Plant("Cactus", 15, 120)
 
 
 if __name__ == "__main__":
-    rose.grow()
-    # sunflower.grow()
-    # cactus.grow()
+    rose.show()
+    # sunflower.show()
+    # cactus.show()
