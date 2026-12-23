@@ -33,12 +33,14 @@ class Plant():
         print(f"Growth this week: {(daily_grow * 7):.1f}cm")
 
 
-rose = Plant("Rose", 25, 30)
-sunflower = Plant("Sunflower", 80, 45)
-cactus = Plant("Cactus", 15, 120)
-
-
-if __name__ == "__main__":
+def main() -> None:
+    rose = Plant("Rose", 25, 30)
+    sunflower = Plant("Sunflower", 80, 45)
+    cactus = Plant("Cactus", 15, 120)
     rose.show()
     sunflower.show()
     cactus.show()
+
+
+if __name__ == "__main__":
+    main()

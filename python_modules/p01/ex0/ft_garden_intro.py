@@ -10,6 +10,9 @@ def ft_garden_intro() -> None:
     print(f"Age: {age} days\n")
     print("=== End of Program ===")
 
+def main() -> None:
+    ft_garden_intro()
+
 
 if __name__ == "__main__":
-    ft_garden_intro()
+    main()
