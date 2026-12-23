@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
 
 class Plant():
-    def __init__(self, name: str, height: float, age: int) -> None:
+    def __init__(self, name: str, height: float, age_v: int) -> None:
         self.name = name
         self.height = height
-        self.age = age
+        self.age_v = age_v
 
-    def grow(self) -> None:
-        self.height += 0.8
+    def grow(self, daily_grow: float = 0.8) -> None:
+        self.height += daily_grow
 
 
-    def aged(self) -> None:
-        self.age += 1
+    def age(self, day: int = 1) -> None:
+        self.age_v += day
 
 
     def show(self) -> None:
         print("=== Garden Plant Growth ===")
-        print(f"{self.name}: {self.height:.1f}cm, {self.age} days old")
+        print(f"{self.name}: {self.height:.1f}cm, {self.age_v} days old")
         for i in range(7):
             i += 1
             self.grow()
-            self.aged()
+            self.age()
             print(f"=== Day {i} ===")
-            print(f"{self.name}: {self.height:.1f}cm, {self.age} days old")
+            print(f"{self.name}: {self.height:.1f}cm, {self.age_v} days old")
         print(f"Growth this week: {(0.8 * 7):.1f}cm")
 
 
