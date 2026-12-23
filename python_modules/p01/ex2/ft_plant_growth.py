@@ -16,10 +16,8 @@ class Plant():
         self.height += daily_grow
         return daily_grow
 
-
     def age(self, day: int = 1) -> None:
         self.age_v += day
-
 
     def show(self) -> None:
         print("=== Garden Plant Growth ===")
